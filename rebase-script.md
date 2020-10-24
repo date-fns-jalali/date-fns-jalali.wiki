@@ -87,11 +87,14 @@ g commit -am 'support jalali'
 npm version $NEXT
 
 PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
+(cd /tmp/date-fns-jalali && npm publish)
 
 echo jalali-history: `git-get-hash jalali-history`
 echo base/jalali-history: `git-get-hash base/jalali-history`
 
 git branch base/jalali-history -f base/jalali-next
 git branch jalali-history -f jalali-next
+
+git push origin -f master $NEXT history-$NEXT base/jalali-next jalali-next base/jalali-history jalali-history
 
 ```
