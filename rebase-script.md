@@ -54,7 +54,7 @@ gcp `get-message-hash TEST_COMMENTS`
 
 gcp `get-message-hash TEST`
 # run tests
-
+yarn jest
 
 gcp `get-message-hash FLOW`
 
