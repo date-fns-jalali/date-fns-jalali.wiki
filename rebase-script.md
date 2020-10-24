@@ -11,6 +11,16 @@ get-message-hash () {
     git log --oneline base/jalali-history..jalali-history|grep " $1:"|cut -d' ' -f1
 }
 
+git-rebase-with-base () {
+    # 1 branch
+    # 2 base
+    echo $1: `git-get-hash $1`
+    echo base/$1: `git-get-hash base/$1`
+    git checkout $1
+    git rebase --onto $2 base/$1
+    git branch base/$1 -f $2
+}
+
 
 gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
@@ -87,4 +97,11 @@ g commit -am 'support jalali'
 npm version $NEXT
 
 PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
+
+echo jalali-history: `git-get-hash jalali-history`
+echo base/jalali-history: `git-get-hash base/jalali-history`
+
+git branch base/jalali-history -f base/jalali-next
+git branch jalali-history -f jalali-next
+
 ```
