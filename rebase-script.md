@@ -86,6 +86,7 @@ g commit -am 'support jalali'
 
 npm version $NEXT
 
+rm -rf /tmp/date-fns-jalali
 PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
 (cd /tmp/date-fns-jalali && npm publish)
 
