@@ -47,7 +47,7 @@ gcp `get-message-hash TYPES`
 gcp `get-message-hash TEST_COMMAND`
 
 # ----------------------
-jscodeshift -t scripts/transform/add-test-comments.js src
+jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/add-test-comments.js src
 g commit -am 'TEST_COMMENTS: add comments to tests'
 # or existing comments -
 gcp `get-message-hash TEST_COMMENTS`
