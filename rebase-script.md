@@ -25,7 +25,7 @@ gcp `get-message-hash CHANGE_LOCALE`
 gcp `get-message-hash TRANSFORM`
 # ------ use core ------
 # new use core ---------
-./scripts/transform/run.sh
+jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/core.js src
 
 gaa
 g commit -am 'USE_CORE: use core functions'
