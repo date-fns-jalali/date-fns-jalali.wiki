@@ -57,8 +57,6 @@ gcp `get-message-hash TEST`
 # run tests
 yarn jest
 
-gcp `get-message-hash FLOW`
-
 # ---
 y locale-snapshots
 gaa
@@ -72,7 +70,6 @@ gcp `get-message-hash README`
 
 y jest
 y lint
-y flow
 y lint-types
 
 # release
