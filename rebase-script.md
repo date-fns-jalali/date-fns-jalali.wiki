@@ -4,8 +4,8 @@
 
 ```
 
-TARGET=v2.14.0
-NEXT=$TARGET-0
+TARGET=v2.19.0
+NEXT=$TARGET-1
 
 git-get-hash () {
     git rev-parse --short $1
@@ -32,21 +32,41 @@ gco jalali-next
 g commit -am 'REBUILD: build auto generated files'
 ```
 
-## Apply changes
+## Add core
 
 ```
 gcp `get-message-hash CORE`
 gcp `get-message-hash CORE_UTC`
 gcp `get-message-hash JALALI`
 gcp `get-message-hash JALALI_CORE`
-gcp `get-message-hash ADD_LOCALE`
+```
+
+## update locale
+
+```
+gcp `get-message-hash DEFAULT_LOCALE`
+
+(cd src/locale && rm -v !("index.js.flow"|"index.js"|"types.ts"|"_lib"|"_default"|"en-US") -r && cp -r en-US fa-IR)
+./scripts/build/fp.js
+./scripts/build/typings.js
+./scripts/build/indices.js
+
+g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
-gcp `get-message-hash TRANSFORM`
+rm src/locale/fa-jalali-IR -rf
+cp src/locale/fa-IR src/locale/fa-jalali-IR -r
+./scripts/build/fp.js
+./scripts/build/typings.js
+./scripts/build/indices.js
+gaa
+gcan!
 ```
 
 ## Apply core transformation
 
 ```
+gcp `get-message-hash TRANSFORM`
+
 # ------ use core ------
 # new use core ---------
 jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/core.js src
@@ -55,7 +75,7 @@ gaa
 g commit -am 'USE_CORE: use core functions'
 
 # or existing use core
-gcp `get-message-hash USE_CORE`
+# gcp `get-message-hash USE_CORE`
 # ----------------------
 ```
 
@@ -65,11 +85,13 @@ gcp `get-message-hash USE_CORE`
 gcp `get-message-hash PACKAGE`
 
 #---
-./scripts/build/build.sh
+./scripts/build/fp.js
+./scripts/build/typings.js
+./scripts/build/indices.js
 gaa
 g commit -am 'TYPES: update types'
 # or existing types
-gcp `get-message-hash TYPES`
+# gcp `get-message-hash TYPES`
 #---
 ```
 
@@ -82,7 +104,7 @@ gcp `get-message-hash TEST_COMMAND`
 jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/add-test-comments.js src
 g commit -am 'TEST_COMMENTS: add comments to tests'
 # or existing comments -
-gcp `get-message-hash TEST_COMMENTS`
+# gcp `get-message-hash TEST_COMMENTS`
 # ----------------------
 
 gcp `get-message-hash TEST`
@@ -98,7 +120,7 @@ y locale-snapshots
 gaa
 g commit -am 'SNAPSHOT: fix locale snapshots'
 # or
-gcp `get-message-hash SNAPSHOT`
+# gcp `get-message-hash SNAPSHOT`
 # ---
 
 gcp `get-message-hash README`
