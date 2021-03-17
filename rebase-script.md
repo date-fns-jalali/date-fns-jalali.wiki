@@ -1,3 +1,7 @@
+# Rebase
+
+## Prepare environment
+
 ```
 
 TARGET=v2.14.0
@@ -15,7 +19,22 @@ get-message-hash () {
 gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
 gco jalali-next
+```
 
+## rebuild
+
+```
+# run build before start
+./scripts/build/fp.js
+./scripts/build/typings.js
+./scripts/build/indices.js
+
+g commit -am 'REBUILD: build auto generated files'
+```
+
+## Apply changes
+
+```
 gcp `get-message-hash CORE`
 gcp `get-message-hash CORE_UTC`
 gcp `get-message-hash JALALI`
@@ -23,6 +42,11 @@ gcp `get-message-hash JALALI_CORE`
 gcp `get-message-hash ADD_LOCALE`
 gcp `get-message-hash CHANGE_LOCALE`
 gcp `get-message-hash TRANSFORM`
+```
+
+## Apply core transformation
+
+```
 # ------ use core ------
 # new use core ---------
 jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/core.js src
@@ -33,7 +57,11 @@ g commit -am 'USE_CORE: use core functions'
 # or existing use core
 gcp `get-message-hash USE_CORE`
 # ----------------------
+```
 
+## Change package name and build
+
+```
 gcp `get-message-hash PACKAGE`
 
 #---
@@ -43,7 +71,11 @@ g commit -am 'TYPES: update types'
 # or existing types
 gcp `get-message-hash TYPES`
 #---
+```
 
+## Fix tests
+
+```
 gcp `get-message-hash TEST_COMMAND`
 
 # ----------------------
@@ -56,7 +88,11 @@ gcp `get-message-hash TEST_COMMENTS`
 gcp `get-message-hash TEST`
 # run tests
 yarn jest
+```
 
+## update snapshots and readme
+
+```
 # ---
 y locale-snapshots
 gaa
@@ -66,8 +102,11 @@ gcp `get-message-hash SNAPSHOT`
 # ---
 
 gcp `get-message-hash README`
+```
 
+## Release
 
+```
 y jest
 y lint
 y lint-types
