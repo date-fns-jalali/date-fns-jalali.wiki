@@ -24,6 +24,10 @@ gco jalali-next
 ## rebuild
 
 ```
+y prettier --write src/**/*.{ts,js}
+gaa
+g commit -am 'FORMAT: format files'
+
 # run build before start
 ./scripts/build/fp.js
 ./scripts/build/typings.js
