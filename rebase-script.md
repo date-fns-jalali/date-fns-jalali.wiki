@@ -4,8 +4,8 @@
 
 ```
 
-TARGET=v2.19.0
-NEXT=$TARGET-1
+TARGET=v2.20.0
+NEXT=$TARGET-0
 
 git-get-hash () {
     git rev-parse --short $1
