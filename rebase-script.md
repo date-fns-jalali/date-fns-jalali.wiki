@@ -120,10 +120,12 @@ yarn jest
 
 ```
 # ---
+gcp `get-message-hash SNAPSHOT`
 y locale-snapshots
+# check changes
 gaa
-g commit -am 'SNAPSHOT: fix locale snapshots'
-# or
+g commit -a --amend
+# or just
 # gcp `get-message-hash SNAPSHOT`
 # ---
 
