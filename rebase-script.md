@@ -29,9 +29,7 @@ gaa
 g commit -am 'FORMAT: format files'
 
 # run build before start
-./scripts/build/fp.js
-./scripts/build/typings.js
-./scripts/build/indices.js
+./scripts/build/build.sh
 
 g commit -am 'REBUILD: build auto generated files'
 ```
@@ -52,17 +50,13 @@ gcp `get-message-hash JALALI_CORE`
 gcp `get-message-hash DEFAULT_LOCALE`
 
 (cd src/locale && rm -v !("index.js.flow"|"index.js"|"types.ts"|"_lib"|"_default"|"en-US") -r && cp -r en-US fa-IR)
-./scripts/build/fp.js
-./scripts/build/typings.js
-./scripts/build/indices.js
+./scripts/build/build.sh
 
 g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
 rm src/locale/fa-jalali-IR -rf
 cp src/locale/fa-IR src/locale/fa-jalali-IR -r
-./scripts/build/fp.js
-./scripts/build/typings.js
-./scripts/build/indices.js
+./scripts/build/build.sh
 gaa
 gcan!
 ```
@@ -90,9 +84,7 @@ g commit -am 'USE_CORE: use core functions'
 gcp `get-message-hash PACKAGE`
 
 #---
-./scripts/build/fp.js
-./scripts/build/typings.js
-./scripts/build/indices.js
+./scripts/build/build.sh
 gaa
 g commit -am 'TYPES: update types'
 # or existing types
