@@ -39,6 +39,7 @@ g commit -am 'REBUILD: build auto generated files'
 ## Add core
 
 ```
+gcp `get-message-hash NEW_DATE`
 gcp `get-message-hash CORE`
 gcp `get-message-hash CORE_UTC`
 gcp `get-message-hash JALALI`
