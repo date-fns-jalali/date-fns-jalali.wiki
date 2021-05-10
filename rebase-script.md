@@ -24,7 +24,7 @@ gco jalali-next
 ## rebuild
 
 ```
-y prettier --write src/**/*.{ts,js}
+y prettier --write 'src/**/*.{ts,js}'
 gaa
 g commit -am 'FORMAT: format files'
 
