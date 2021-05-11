@@ -48,6 +48,8 @@ gcp `get-message-hash JALALI_CORE`
 
 ```
 gcp `get-message-hash DEFAULT_LOCALE`
+# check for new usages
+grep -nr 'locale/en-US' src
 
 (cd src/locale && rm -v !("index.js.flow"|"index.js"|"types.ts"|"_lib"|"_default"|"en-US") -r && cp -r en-US fa-IR)
 ./scripts/build/build.sh
@@ -59,6 +61,7 @@ cp src/locale/fa-IR src/locale/fa-jalali-IR -r
 ./scripts/build/build.sh
 gaa
 gcan!
+
 ```
 
 ## Apply core transformation
