@@ -73,6 +73,9 @@ gcan!
 ```
 gcp `get-message-hash TRANSFORM`
 
+# update dependencies
+# yad jscodeshift jscodeshift-add-imports
+
 # ------ use core ------
 # new use core ---------
 jscodeshift --extensions=ts,js --parser=ts -t scripts/transform/core.js src
