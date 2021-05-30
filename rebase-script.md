@@ -38,6 +38,10 @@ g commit -am 'REBUILD: build auto generated files'
 
 ```
 gcp `get-message-hash NEW_DATE`
+./scripts/build/build.sh
+gaa
+g commit -am 'NEW_DATE_TYPE: build auto generated files'
+
 gcp `get-message-hash CORE`
 gcp `get-message-hash CORE_UTC`
 gcp `get-message-hash JALALI`
