@@ -167,3 +167,11 @@ git branch jalali-history -f jalali-next
 git push origin -f master $NEXT history-$NEXT base/jalali-next jalali-next base/jalali-history jalali-history
 
 ```
+squash fix up history
+
+```
+gco jalali-history
+grb --interactive --autosquash base/jalali-history
+git push origin -f jalali-history
+gcm
+```
