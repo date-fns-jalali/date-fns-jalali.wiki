@@ -63,6 +63,7 @@ gcp `get-message-hash CHANGE_LOCALE`
 rm src/locale/fa-jalali-IR -rf
 cp src/locale/fa-IR src/locale/fa-jalali-IR -r
 ./scripts/build/build.sh
+gaa
 gcam 'JALALI_IR_LOCALE: add fa-jalali-IR locale'
 ```
 
