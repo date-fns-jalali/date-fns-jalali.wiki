@@ -126,7 +126,7 @@ gcp `get-message-hash SNAPSHOT`
 y locale-snapshots
 # check changes
 gaa
-g commit -a --amend --no-edit
+g commit -a --fixup HEAD
 # or just
 # gcp `get-message-hash SNAPSHOT`
 # ---
