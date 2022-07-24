@@ -28,6 +28,8 @@ y prettier --write 'src/**/*.{ts,js}'
 gaa
 g commit -am 'FORMAT: format files'
 
+gcp `get-message-hash FIX_GLOBAL_TYPES`
+
 # run build before start
 ./scripts/build/build.sh
 
