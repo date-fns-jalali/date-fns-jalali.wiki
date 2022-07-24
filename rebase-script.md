@@ -19,6 +19,7 @@ get-message-hash () {
 gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
 gco jalali-next
+
 ```
 
 ## rebuild
@@ -34,6 +35,7 @@ gcp `get-message-hash FIX_GLOBAL_TYPES`
 ./scripts/build/build.sh
 
 g commit -am 'REBUILD: build auto generated files'
+
 ```
 
 ## Add core
@@ -48,12 +50,12 @@ gcp `get-message-hash CORE`
 gcp `get-message-hash CORE_UTC`
 gcp `get-message-hash JALALI`
 gcp `get-message-hash JALALI_CORE`
+
 ```
 
 ## update locale
 
 ```
-gcp `get-message-hash DEFAULT_LOCALE`
 # check for new usages
 grep -nr 'locale/en-US' src
 
@@ -67,6 +69,7 @@ cp src/locale/fa-IR src/locale/fa-jalali-IR -r
 ./scripts/build/build.sh
 gaa
 gcam 'JALALI_IR_LOCALE: add fa-jalali-IR locale'
+
 ```
 
 ## Apply core transformation
@@ -87,6 +90,7 @@ g commit -am 'USE_CORE: use core functions'
 # or existing use core
 # gcp `get-message-hash USE_CORE`
 # ----------------------
+
 ```
 
 ## Change package name and build
@@ -101,6 +105,7 @@ g commit -am 'TYPES: update types'
 # or existing types
 # gcp `get-message-hash TYPES`
 #---
+
 ```
 
 ## Fix tests
@@ -118,6 +123,7 @@ g commit -am 'TEST_COMMENTS: add comments to tests'
 gcp `get-message-hash TEST`
 # run tests
 yarn jest
+
 ```
 
 ## update snapshots and readme
@@ -134,6 +140,7 @@ g commit -a --fixup HEAD
 # ---
 
 gcp `get-message-hash README`
+
 ```
 
 ## Release
@@ -175,4 +182,5 @@ gco jalali-history
 grb --interactive --autosquash base/jalali-history
 git push origin -f jalali-history
 gcm
+
 ```
