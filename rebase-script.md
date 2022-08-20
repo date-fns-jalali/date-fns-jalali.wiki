@@ -63,6 +63,7 @@ grep -nr 'locale/en-US' src
 
 (cd src/locale && ls | grep -v 'index.js.flow\|index.js\|types.ts\|_lib\|_default\|en-US' | xargs rm -r && cp -r en-US fa-IR)
 ./scripts/build/build.sh
+y locale-snapshots
 
 g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
