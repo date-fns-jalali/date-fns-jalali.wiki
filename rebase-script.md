@@ -25,6 +25,8 @@ gco jalali-next
 ## rebuild
 
 ```
+gcp `get-message-hash FIX_BUILD`
+
 y prettier --write 'src/**/*.{ts,js}'
 gaa
 g commit -am 'FORMAT: format files'
