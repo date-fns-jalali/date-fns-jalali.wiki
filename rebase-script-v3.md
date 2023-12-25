@@ -20,3 +20,15 @@ gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
 gco jalali-next
 ```
+
+## rebuild
+
+```
+npx prettier --write 'src/**/*.{ts,js}'
+gaa
+g commit -am 'FORMAT: format files'
+
+./scripts/build/build.sh
+g commit -am 'REBUILD: build auto generated files'
+
+```
