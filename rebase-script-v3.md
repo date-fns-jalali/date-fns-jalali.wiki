@@ -4,7 +4,7 @@
 
 ```
 
-TARGET=v2.20.0
+TARGET=v3.0.0
 NEXT=$TARGET-0
 
 git-get-hash () {
