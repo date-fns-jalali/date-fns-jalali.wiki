@@ -110,3 +110,42 @@ g commit -a --fixup HEAD
 gcp `get-message-hash PACKAGE_NAME`
 gcp `get-message-hash README`
 ```
+
+# Release
+
+```
+npm run test
+npm run lint
+npm run types
+
+g tag history-$NEXT
+gco main
+g reset --hard jalali-next
+
+g reset --soft base/jalali-next
+g commit -am 'support jalali' -m 'Co-authored-by: Shahab <shahab.saeeda@gmail.com>'
+
+npm version $NEXT
+
+rm -rf /tmp/date-fns-jalali
+PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
+(cd /tmp/date-fns-jalali && npm publish)
+
+echo jalali-history: `git-get-hash jalali-history`
+echo base/jalali-history: `git-get-hash base/jalali-history`
+
+git branch base/jalali-history -f base/jalali-next
+git branch jalali-history -f jalali-next
+
+git push origin -f master $NEXT history-$NEXT base/jalali-next jalali-next base/jalali-history jalali-history
+
+```
+
+squash fixup history
+
+```
+gco jalali-history
+grb --interactive --autosquash base/jalali-history
+git push origin -f jalali-history
+g checkout main
+```
