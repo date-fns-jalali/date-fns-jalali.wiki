@@ -139,7 +139,7 @@ echo base/jalali-next: `git-get-hash base/jalali-next`
 git branch base/jalali-history -f base/jalali-next
 git branch jalali-history -f jalali-next
 
-git push origin -f master $NEXT history-$NEXT base/jalali-next jalali-next base/jalali-history jalali-history
+git push origin -f main $NEXT history-$NEXT base/jalali-next jalali-next base/jalali-history jalali-history
 
 ```
 
