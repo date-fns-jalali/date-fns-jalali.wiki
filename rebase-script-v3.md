@@ -82,3 +82,31 @@ g commit -am 'USE_CORE: use core functions'
 # ----------------------
 ```
 
+## Fix tests
+
+```
+./scripts/transform/add-test-comments.sh
+
+g commit -am 'TEST_COMMENTS: add comments to tests'
+
+# or existing comments -
+# gcp `get-message-hash TEST_COMMENTS`
+# ----------------------
+
+gcp `get-message-hash TEST`
+npm run test
+```
+
+## update snapshots and readme
+
+```
+gcp `get-message-hash SNAPSHOT`
+npm run locale-snapshots
+# check changes
+
+gaa
+g commit -a --fixup HEAD
+
+gcp `get-message-hash PACKAGE_NAME`
+gcp `get-message-hash README`
+```
