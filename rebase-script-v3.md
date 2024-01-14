@@ -133,6 +133,8 @@ PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
 
 echo jalali-history: `git-get-hash jalali-history`
 echo base/jalali-history: `git-get-hash base/jalali-history`
+echo jalali-next: `git-get-hash jalali-next`
+echo base/jalali-next: `git-get-hash base/jalali-next`
 
 git branch base/jalali-history -f base/jalali-next
 git branch jalali-history -f jalali-next
