@@ -66,3 +66,19 @@ npm run locale-snapshots
 g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
 ```
+
+## transform
+
+```
+gcp `get-message-hash TRANSFORM`
+
+./scripts/transform/core.sh
+
+gaa
+g commit -am 'USE_CORE: use core functions'
+
+# or existing use core
+# gcp `get-message-hash USE_CORE`
+# ----------------------
+```
+
