@@ -50,3 +50,19 @@ gcp `get-message-hash CORE`
 gcp `get-message-hash JALALI`
 gcp `get-message-hash JALALI_CORE`
 ```
+
+## update locale
+
+```
+gcp `get-message-hash DEFAULT_LOCALE`
+
+# check for new usages
+grep -nr 'locale/en-US' src
+
+(cd src/locale && ls | grep -v 'index.js.flow\|index.js\|types.ts\|_lib\|_default\|en-US' | xargs rm -r && cp -r en-US fa-IR)
+./scripts/build/build.sh
+
+npm run locale-snapshots
+g commit -am 'REMOVE_LOCALES: remove other locales'
+gcp `get-message-hash CHANGE_LOCALE`
+```
