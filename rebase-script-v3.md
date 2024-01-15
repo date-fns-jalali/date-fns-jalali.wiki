@@ -36,6 +36,7 @@ gcp `get-message-hash BUILD_SCRIPT`
 
 ./scripts/build/build.sh
 g commit -am 'REBUILD: build auto generated files'
+
 ```
 
 ## new date and core
@@ -49,6 +50,7 @@ g commit -am 'NEW_TYPE_BUILD: build auto generated files for new date'
 gcp `get-message-hash CORE`
 gcp `get-message-hash JALALI`
 gcp `get-message-hash JALALI_CORE`
+
 ```
 
 ## update locale
@@ -65,6 +67,7 @@ grep -nr 'locale/en-US' src
 npm run locale-snapshots
 g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
+
 ```
 
 ## transform
@@ -95,6 +98,7 @@ g commit -am 'TEST_COMMENTS: add comments to tests'
 
 gcp `get-message-hash TEST`
 npm run test
+
 ```
 
 ## update snapshots and readme
@@ -108,6 +112,7 @@ gaa
 g commit -a --fixup HEAD
 
 gcp `get-message-hash README`
+
 ```
 
 # Release
@@ -149,4 +154,5 @@ gco jalali-history
 grb --interactive --autosquash base/jalali-history
 git push origin -f jalali-history
 g checkout main
+
 ```
