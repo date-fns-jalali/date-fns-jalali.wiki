@@ -107,7 +107,6 @@ npm run locale-snapshots
 gaa
 g commit -a --fixup HEAD
 
-gcp `get-message-hash PACKAGE_NAME`
 gcp `get-message-hash README`
 ```
 
