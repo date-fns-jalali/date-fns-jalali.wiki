@@ -127,7 +127,7 @@ g tag history-$NEXT
 gco main
 g reset --hard jalali-next
 
-g reset --soft base/jalali-next
+g reset --soft jalali-next-format
 g commit -am 'support jalali' -m 'Co-authored-by: Shahab <shahab.saeeda@gmail.com>'
 
 npm version $NEXT
