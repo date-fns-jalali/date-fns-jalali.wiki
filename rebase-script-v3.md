@@ -15,6 +15,10 @@ get-message-hash () {
     git log --oneline base/jalali-history..jalali-history|grep " $1:"|cut -d' ' -f1
 }
 
+get-message-hash-next () {
+    git log --oneline base/jalali-next..jalali-next|grep " $1:"|cut -d' ' -f1
+}
+
 
 gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
