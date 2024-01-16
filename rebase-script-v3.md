@@ -35,7 +35,7 @@ echo "HISTORY: `git-get-hash jalali-history` (jalali-history)"
 npx prettier --write .
 gaa
 g commit -am 'FORMAT: format files'
-gb -f base/jalali-next-format
+gb base/jalali-next-format -f
 
 gcp `get-message-hash BUILD_SCRIPT`
 
