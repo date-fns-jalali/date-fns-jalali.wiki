@@ -15,10 +15,6 @@ get-message-hash () {
     git log --oneline base/jalali-history..jalali-history|grep " $1:"|cut -d' ' -f1
 }
 
-get-message-hash-next () {
-    git log --oneline base/jalali-next..jalali-next|grep " $1:"|cut -d' ' -f1
-}
-
 
 gb jalali-next -f $TARGET
 gb base/jalali-next -f $TARGET
@@ -35,7 +31,7 @@ echo "HISTORY: `git-get-hash jalali-history` (jalali-history)"
 npx prettier --write .
 gaa
 g commit -am 'FORMAT: format files'
-gb base/jalali-next-format -f
+gb jalali-next-format -f
 
 gcp `get-message-hash BUILD_SCRIPT`
 
