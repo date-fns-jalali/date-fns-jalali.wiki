@@ -98,6 +98,7 @@ g commit -am 'TEST_COMMENTS: add comments to tests'
 # ----------------------
 
 gcp `get-message-hash TEST`
+gcp `get-message-hash ITEST`
 npm run test
 
 ```
