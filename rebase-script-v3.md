@@ -100,6 +100,9 @@ g commit -am 'TEST_COMMENTS: add comments to tests'
 gcp `get-message-hash TEST`
 npm run test
 
+# list errors
+# npm run test 2>&1 | grep FAIL
+
 gcp `get-message-hash ITEST`
 
 
