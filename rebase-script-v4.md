@@ -65,6 +65,7 @@ gcp `get-message-hash DEFAULT_LOCALE`
 grep -nr 'locale/en-US' src
 
 (cd src/locale && ls | grep -v 'index.js.flow\|index.js\|types.ts\|_lib\|_default\|en-US' | xargs rm -r && cp -r en-US fa-IR)
+sed -i 's/enUS/faIR/g' src/locale/fa-IR/index.ts
 ./scripts/build/build.sh
 
 npm run locale-snapshots
