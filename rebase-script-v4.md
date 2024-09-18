@@ -96,6 +96,8 @@ g commit -am 'USE_CORE: use core functions'
 
 g commit -am 'TEST_COMMENTS: add comments to tests'
 
+# ./scripts/transform/apply-test-comments.sh should have no changes at this moment
+
 # or existing comments -
 # gcp `get-message-hash TEST_COMMENTS`
 # ----------------------
