@@ -34,7 +34,6 @@ g commit -am 'FORMAT: format files'
 gb jalali-next-format -f
 
 gcp `get-message-hash BUILD_SCRIPT`
-gcp `get-message-hash CDN`
 gcp `get-message-hash PACKAGE`
 
 ./scripts/build/build.sh
