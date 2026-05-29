@@ -145,7 +145,7 @@ npm version $NEXT
 
 rm -rf /tmp/date-fns-jalali
 PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
-(cd /tmp/date-fns-jalali && npm publish)
+(cd /tmp/date-fns-jalali && npm publish --tag latest)
 
 echo jalali-history: `git-get-hash jalali-history`
 echo base/jalali-history: `git-get-hash base/jalali-history`
