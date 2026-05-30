@@ -28,7 +28,7 @@ echo "HISTORY: `git-get-hash jalali-history` (jalali-history)"
 ## rebuild
 
 ```
-npx prettier --write .
+npx prettier --write . '!submodules/**'
 gaa
 g commit -am 'FORMAT: format files'
 gb jalali-next-format -f
