@@ -80,7 +80,7 @@ gcp `get-message-hash CHANGE_LOCALE`
 ```
 gcp `get-message-hash TRANSFORM`
 
-./scripts/transform/core.sh
+(cd pkgs/core && ./scripts/transform/core.sh)
 
 gaa
 g commit -am 'USE_CORE: use core functions'
@@ -93,7 +93,7 @@ g commit -am 'USE_CORE: use core functions'
 ## Fix tests
 
 ```
-./scripts/transform/add-test-comments.sh
+(cd pkgs/core && ./scripts/transform/add-test-comments.sh)
 
 g commit -am 'TEST_COMMENTS: add comments to tests'
 
@@ -104,7 +104,7 @@ g commit -am 'TEST_COMMENTS: add comments to tests'
 # ----------------------
 
 gcp `get-message-hash TEST`
-npm run test
+(cd pkgs/core && npm run test)
 
 # list errors
 # npm run test 2>&1 | grep FAIL
