@@ -142,10 +142,10 @@ g reset --hard jalali-next
 g reset --soft jalali-next-format
 g commit -am 'support jalali' -m 'Co-authored-by: Shahab <shahab.saeeda@gmail.com>'
 
-npm version $NEXT
+pnpm --dir pkgs/core version $NEXT
 
 rm -rf /tmp/date-fns-jalali
-PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh
+(cd pkgs/core && PACKAGE_OUTPUT_PATH=/tmp/date-fns-jalali ./scripts/build/package.sh)
 (cd /tmp/date-fns-jalali && npm publish --tag latest)
 
 echo jalali-history: `git-get-hash jalali-history`
