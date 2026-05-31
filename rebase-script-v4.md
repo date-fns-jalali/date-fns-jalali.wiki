@@ -65,11 +65,11 @@ gcp `get-message-hash DEFAULT_LOCALE`
 # check for new usages
 grep -nr 'locale/en-US' pkgs/core/src
 
-(cd src/locale && ls | grep -v 'index.js.flow\|index.js\|types.ts\|_lib\|_default\|en-US' | xargs rm -r && cp -r en-US fa-IR)
-sed -i 's/enUS/faIR/g' src/locale/fa-IR/index.ts
+(cd pkgs/core/src/locale && ls | grep -v 'index.js.flow\|index.js\|types.ts\|_lib\|_default\|en-US' | xargs rm -r && cp -r en-US fa-IR)
+sed -i 's/enUS/faIR/g' pkgs/core/src/locale/fa-IR/index.ts
 (cd pkgs/core && ./scripts/build/build.sh)
 
-npm run locale-snapshots
+(cd pkgs/core && npm run locale-snapshots)
 g commit -am 'REMOVE_LOCALES: remove other locales'
 gcp `get-message-hash CHANGE_LOCALE`
 
