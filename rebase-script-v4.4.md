@@ -155,15 +155,14 @@ pnpm version $NEXT
 
 rm -rf /tmp/date-fns-jalali
 ./scripts/build/package.sh \
-    --dist /tmp/date-fns-jalali \
-    --cdn-dist /tmp/date-fns-jalali/@date-fns-jalali/cdn
+    --dist /tmp/date-fns-jalali
 
 # v4.4.0 builds into nested package directories under --dist.
 # After replaying PACKAGE, the main package should be the renamed jalali package.
-(cd /tmp/date-fns-jalali/date-fns-jalali && npm publish --tag latest)
+(cd /tmp/date-fns-jalali/date-fns && npm publish --tag latest)
 
 # First public publish of the scoped CDN package needs --access public.
-(cd /tmp/date-fns-jalali/@date-fns-jalali/cdn && npm publish --access public --tag latest)
+(cd /tmp/date-fns-jalali/date-fns-cdn && npm publish --access public --tag latest)
 
 echo jalali-history: `git-get-hash jalali-history`
 echo base/jalali-history: `git-get-hash base/jalali-history`
