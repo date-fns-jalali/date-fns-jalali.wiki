@@ -36,8 +36,8 @@ gb jalali-next-format -f
 gcp `get-message-hash BUILD_SCRIPT`
 gcp `get-message-hash PACKAGE`
 
-pnpm tsc -b --force submodules/utc submodules/tz
-./scripts/build/build.sh
+pnpm exec tsc -b pkgs/utc pkgs/tz
+(cd pkgs/core && ./scripts/build/build.sh)
 g commit -am 'REBUILD: build auto generated files'
 
 ```
